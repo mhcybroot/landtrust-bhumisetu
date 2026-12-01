@@ -15,3 +15,8 @@ frontend/.flutter-plugins-dependencies
 .vscode/
 .DS_Store
 node_modules/
+
+# Android Release Signing
+*.jks
+*.keystore
+key.properties
