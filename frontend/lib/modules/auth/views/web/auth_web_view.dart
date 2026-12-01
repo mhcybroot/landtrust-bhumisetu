@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import '../../view_models/auth_view_model.dart';
-import '../../widgets/demo_accounts_bar.dart';
 import '../../widgets/login_form_card.dart';
 import '../../widgets/register_form_card.dart';
 
@@ -43,13 +42,6 @@ class AuthWebView extends StatelessWidget {
                   ),
                   child: Text('রেফারেল কোড ($ref) যুক্ত হয়েছে।', style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 12, color: Color(0xFF0B4F32))),
                 ),
-              if (isLogin) ...[
-                DemoAccountsBar(
-                  isLoading: viewModel.isLoading,
-                  onDemoSelect: onLogin,
-                ),
-                const SizedBox(height: 16),
-              ],
               Row(
                 children: [
                   Expanded(

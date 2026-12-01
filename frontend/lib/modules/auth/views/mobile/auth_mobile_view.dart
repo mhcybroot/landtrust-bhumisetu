@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import '../../../../core/animations/animated_fade_switcher.dart';
 import '../../../../core/localization/app_strings.dart';
 import '../../view_models/auth_view_model.dart';
-import '../../widgets/demo_accounts_bar.dart';
 import '../../widgets/login_form_card.dart';
 import '../../widgets/register_form_card.dart';
 
@@ -84,13 +83,6 @@ class AuthMobileView extends StatelessWidget {
             ],
           ),
         ),
-        if (isLogin) ...[
-          const SizedBox(height: 12),
-          DemoAccountsBar(
-            isLoading: viewModel.isLoading,
-            onDemoSelect: onLogin,
-          ),
-        ],
         const SizedBox(height: 14),
         AnimatedFadeSwitcher(
           child: KeyedSubtree(
