@@ -43,7 +43,7 @@ public class DataSeeder implements CommandLineRunner {
             s.setDealClosurePercentCommission(new BigDecimal("10"));
             s.setAdvisoryReservePercent(new BigDecimal("25"));
             s.setSupportPhone("01711-889900");
-            s.setSupportEmail("support@bdhousing.com.bd");
+            s.setSupportEmail("support@bdhousing.mhr.bd");
             s.setOfficeAddress("প্রধান কার্যালয়: মাইজদী কোর্ট, সদর, নোয়াখালী");
             settingRepository.save(s);
         }
