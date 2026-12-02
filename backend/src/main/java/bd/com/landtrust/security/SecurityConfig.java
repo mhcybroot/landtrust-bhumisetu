@@ -50,6 +50,8 @@ public class SecurityConfig {
     public CorsConfigurationSource corsConfigurationSource() {
         CorsConfiguration config = new CorsConfiguration();
         config.setAllowedOriginPatterns(List.of(
+            "https://bdhousing.mhr.bd",
+            "https://*.mhr.bd",
             "https://*.bdhousing.com.bd",
             "https://bdhousing.com.bd",
             "http://localhost:*",
