@@ -83,6 +83,12 @@ class AdminViewModel extends ChangeNotifier {
     notifyListeners();
   }
 
+  Future<void> setUserStatus(int userId, String status, {String? note}) async {
+    await _repo.setUserStatus(userId, status, note: note);
+    _users = await _repo.fetchUsers();
+    notifyListeners();
+  }
+
   Future<void> resetUserPassword(int userId, String pass) async {
     await _repo.resetUserPassword(userId, pass);
   }

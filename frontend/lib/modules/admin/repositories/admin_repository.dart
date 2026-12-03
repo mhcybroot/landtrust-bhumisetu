@@ -22,6 +22,13 @@ class AdminRepository {
     });
   }
 
+  Future<void> setUserStatus(int userId, String accountStatus, {String? note}) async {
+    await ApiClient.post('/admin/users/$userId/status', body: {
+      'accountStatus': accountStatus,
+      'adminNote': ?note,
+    });
+  }
+
   Future<void> resetUserPassword(int userId, String newPassword) async {
     await ApiClient.post('/admin/users/$userId/reset-password', body: {
       'newPassword': newPassword,

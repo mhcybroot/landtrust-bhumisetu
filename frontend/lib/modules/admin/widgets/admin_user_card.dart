@@ -120,11 +120,39 @@ class AdminUserCard extends StatelessWidget {
                     label: const Text('ফি রিফান্ড', style: TextStyle(fontSize: 11)),
                   ),
                 ),
+                if (!isPending)
+                  BouncingPressable(
+                    onTap: () => _toggleSuspend(context, isSuspended, name),
+                    child: OutlinedButton.icon(
+                      style: OutlinedButton.styleFrom(foregroundColor: isSuspended ? const Color(0xFF0B4F32) : Colors.deepOrange.shade800),
+                      onPressed: () => _toggleSuspend(context, isSuspended, name),
+                      icon: Icon(isSuspended ? Icons.check_circle_outline : Icons.block, size: 15),
+                      label: Text(isSuspended ? 'সক্রিয় করুন' : 'সাসপেন্ড করুন', style: const TextStyle(fontSize: 11)),
+                    ),
+                  ),
               ],
             ),
           ],
         ),
       ),
     );
+  }
+
+  Future<void> _toggleSuspend(BuildContext context, bool isSuspended, String name) async {
+    final nextStatus = isSuspended ? 'ACTIVE' : 'SUSPENDED';
+    final ok = await showDialog<bool>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: Text(isSuspended ? 'অ্যাকাউন্ট সক্রিয় করবেন?' : 'অ্যাকাউন্ট সাসপেন্ড করবেন?'),
+        content: Text('$name-এর অ্যাকাউন্ট ${isSuspended ? 'সক্রিয় (ACTIVE)' : 'স্থগিত (SUSPENDED)'} করা হবে।'),
+        actions: [
+          TextButton(onPressed: () => Navigator.pop(ctx, false), child: const Text('না')),
+          ElevatedButton(onPressed: () => Navigator.pop(ctx, true), child: const Text('হ্যাঁ')),
+        ],
+      ),
+    );
+    if (ok == true) {
+      await viewModel.setUserStatus(user['id'] as int, nextStatus, note: isSuspended ? 'অ্যাডমিন কর্তৃক পুনরায় সক্রিয়' : 'অ্যাডমিন কর্তৃক সাসপেন্ড');
+    }
   }
 }
