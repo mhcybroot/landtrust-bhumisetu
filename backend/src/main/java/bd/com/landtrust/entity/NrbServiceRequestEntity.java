@@ -51,10 +51,10 @@ public class NrbServiceRequestEntity {
     private Long assignedAgentId;
     private String assignedAgentName;
 
-    @Column(columnDefinition = "TEXT")
+    @Column(length = 10000000)
     private String adminNotes;
 
-    @Column(columnDefinition = "TEXT")
+    @Column(length = 10000000)
     private String documentUrls;
 
     private LocalDateTime createdAt = LocalDateTime.now();

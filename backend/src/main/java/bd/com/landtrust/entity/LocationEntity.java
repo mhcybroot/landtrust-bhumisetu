@@ -28,7 +28,7 @@ public class LocationEntity {
     private String areaType = "UPAZILA";
 
     // সংশ্লিষ্ট উপজেলার ইউনিয়নসমূহ অথবা পৌরসভার ওয়ার্ডসমূহের কমা-সেপারেটেড তালিকা
-    @Column(columnDefinition = "TEXT")
+    @Column(length = 10000000)
     private String subAreaNames;
 
     // "UNION" অথবা "WARD"

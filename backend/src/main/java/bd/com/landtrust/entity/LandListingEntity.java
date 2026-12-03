@@ -60,10 +60,10 @@ public class LandListingEntity {
     @Column(length = 2000)
     private String description;
 
-    @Column(columnDefinition = "TEXT")
+    @Column(length = 10000000)
     private String imageUrl;
 
-    @Column(columnDefinition = "TEXT")
+    @Column(length = 10000000)
     private String additionalImageUrls;
 
     @Column(length = 1000)
@@ -72,7 +72,7 @@ public class LandListingEntity {
     @Column(length = 1000)
     private String mapLink;
 
-    @Column(columnDefinition = "TEXT")
+    @Column(length = 10000000)
     private String privateDocumentUrl;
 
     private String privateDocumentName;
